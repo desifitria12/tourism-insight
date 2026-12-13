@@ -1,0 +1,83 @@
+/* ==================================================================
+   style.css - TAMPILAN
+   Semua gaya halaman. Bagian: [A] warna & tema (terang/gelap), [B] dasar, [C] header & filter,
+   [D] tata letak, [E] komponen (kartu, tabel, grafik, jendela Detail ulasan).
+   Warna diatur lewat variabel CSS (--ac, --g, --y, --r, dst) di :root; ubah warna cukup di sana.
+   ================================================================== */
+
+/* [A] WARNA & TEMA - palet "Nusantara": laut toska (--ac), emas songket (--gold), hijau sawah (--g), merah bendera (--r), batik malam (--deep) */
+:root{color-scheme:light;--bg:#eef6f4;--card:#fff;--tx:#10302f;--mu:#56716f;--bd:#d3e4e0;--ac:#0a7c86;--deep:#06424a;--gold:#f0b441;--on-gold:#06424a;--r:#c8102e;--y:#946200;--g:#1b7f4b;--rs:#fde3e6;--ys:#fdefc8;--gs:#d8f1e2;--sh:0 1px 2px rgba(6,66,74,.06),0 6px 18px -8px rgba(6,66,74,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#071a1e;--card:#0e2b31;--tx:#e6f3f1;--mu:#92b2af;--bd:#1f4750;--ac:#38cbc2;--r:#ff7b8a;--y:#f5b83d;--g:#4fd08a;--rs:#4a1f27;--ys:#4a3a10;--gs:#0f3a2a;--sh:0 1px 2px rgba(0,0,0,.3)}
+/* [B] DASAR: font, latar, ukuran teks */
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+/* [C] HEADER, MENU NAVIGASI & FILTER WILAYAH */
+header{background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.top{display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap}.logo{font-weight:700;color:var(--ac)}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 12px 8px}nav a{white-space:nowrap;padding:6px 12px;border-radius:8px;color:var(--mu);text-decoration:none;font-size:14px}nav a.on{background:var(--ac);color:#fff}
+.flt{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}select,button{font:inherit;padding:6px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);cursor:pointer}
+/* [D] TATA LETAK: lebar halaman, grid, kartu */
+main{max-width:1100px;margin:0 auto;padding:16px}h1{font-size:22px;margin:4px 0}h2{font-size:17px;margin:0 0 10px}.sub{color:var(--mu);margin:0 0 16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+/* [E] KOMPONEN: KPI, label/tag, tile provinsi, tabel, bar, kartu prioritas, matriks kuadran */
+.kpi b{font-size:26px;display:block}.kpi span,.note{color:var(--mu);font-size:13px}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.R{background:var(--rs);color:var(--r)}.Y{background:var(--ys);color:var(--y)}.G{background:var(--gs);color:var(--g)}
+.tiles{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.tile{padding:12px;border-radius:10px;cursor:pointer;border:1px solid var(--bd)}.tile b{display:block}
+.sw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:left}td.h{text-align:center;font-weight:600}
+.bar{height:12px;border-radius:5px;background:var(--bd);overflow:hidden;display:flex}.bar i{display:block;height:100%}
+.row{display:grid;grid-template-columns:minmax(110px,36%) 1fr 110px;gap:8px;align-items:center;margin:5px 0;font-size:13.5px}
+.alert{border-left:4px solid var(--r);background:var(--rs)}.rec{border-left:4px solid var(--r)}.rec.Y{border-color:var(--y)}.rec.G{border-color:var(--g)}
+.rec dl{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;margin:8px 0 0}.rec dt{color:var(--mu)}.rec dd{margin:0}
+.q{position:relative;height:320px;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
+.q .d{position:absolute;transform:translate(-50%,50%);width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;font-size:11px;display:grid;place-items:center}
+.q .ml{position:absolute;background:var(--mu);opacity:.45}.q .ml.v{top:0;bottom:0;width:1px}.q .ml.hz{left:0;right:0;height:1px}.q .d.R{background:var(--r)}.q .d.Y{background:var(--y)}.q .d.G{background:var(--g)}
+.q span{position:absolute;font-size:11px;color:var(--mu);padding:4px 8px}svg text{fill:var(--mu);font-size:11px}
+
+.clk{cursor:pointer}
+.btn{background:transparent;color:var(--ac);border:1px solid var(--ac);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:12.5px;white-space:nowrap}.btn:hover{background:var(--ac);color:#fff}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 12px 16px;overflow:auto}
+#md{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;max-width:1100px;width:100%;padding:16px 18px}
+#md .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}#md .ct{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#md .ct select,#md .ct input{min-width:0;max-width:100%}#md .ct input{flex:1;min-width:180px}
+#md td,#md th{vertical-align:top;text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd)}#md td.rv{min-width:260px}.pg{display:flex;gap:10px;align-items:center;margin-top:10px}
+/* [G] SENTUHAN PARIWISATA: header laut, tenun, hero, kartu */
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#06424a 0%,#0a7c86 58%,#1f9d6b 100%);color:#fff;border-bottom:0;position:sticky}
+header::after{content:"";display:block;height:5px;background:repeating-linear-gradient(90deg,#f0b441 0 16px,#c8102e 16px 22px,#f0b441 22px 38px,#0a7c86 38px 44px,#f0b441 44px 60px,#1b7f4b 60px 66px)}
+.logo{color:#fff;font-weight:800;font-size:18px;letter-spacing:-.01em}
+nav a{color:rgba(255,255,255,.86);font-weight:600;transition:background .15s}nav a:hover{background:rgba(255,255,255,.16);color:#fff}nav a.on{background:var(--gold);color:var(--on-gold)}
+header select,header .btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px}
+header select option{color:#10302f;background:#fff}header .btn:hover{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+h1{font-size:26px;font-weight:800;letter-spacing:-.015em;color:var(--deep)}h2{font-weight:700}
+:root[data-theme="dark"] h1{color:var(--tx)}
+.card{border-radius:14px;box-shadow:var(--sh)}
+.grid>.kpi{border-top:4px solid var(--ac)}.grid>.kpi:nth-child(2){border-top-color:var(--r)}.grid>.kpi:nth-child(3){border-top-color:var(--g)}.grid>.kpi:nth-child(4){border-top-color:var(--gold)}
+.kpi b{font-weight:800}
+.tile{transition:transform .15s,box-shadow .15s}.tile:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+th{color:var(--mu);font-weight:700;font-size:13px}
+.btn:hover{color:var(--bg)}
+a{color:var(--ac)}
+#ov{background:rgba(3,30,35,.65)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{position:relative;overflow:hidden;border-radius:18px;padding:28px 26px;margin-bottom:16px;color:#fff;background:linear-gradient(135deg,#06424a 0%,#0a7c86 62%,#1f9d6b 100%);box-shadow:var(--sh)}
+.hero svg{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:75%}
+.hero>div{position:relative;max-width:540px}
+.hero h2{font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.015em;margin:0 0 8px}
+.hero p{margin:0 0 14px;opacity:.92}
+.chip{display:inline-block;margin:0 6px 6px 0;padding:3px 11px;border-radius:99px;font-size:12.5px;font-weight:700;background:var(--gold);color:var(--on-gold)}
+@media(max-width:640px){.hero{padding:22px 18px}.hero svg{opacity:.4}.hero h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.crumb{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 12px;border-radius:99px;margin:0 0 6px}.crumb.i{background:var(--gs);color:var(--g)}.crumb.d{background:var(--bd);color:var(--ac)}.crumb.h{background:var(--ys);color:var(--y)}
+.dv{border:0;border-top:3px dashed var(--bd);margin:26px 0 14px}.ng{align-self:center;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);padding:0 6px 0 14px;white-space:nowrap}
+.yt{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.yt button{padding:8px 18px;border-radius:99px;font-weight:700;border:2px solid var(--ac);background:var(--card);color:var(--ac)}.yt button.on{background:var(--ac);color:#fff}
+.yc{border-top:4px solid var(--gold);margin-bottom:0}.yc h3{margin:0 0 6px;font-size:22px;color:var(--deep)}.yc p{margin:4px 0;font-size:14.5px}
+.lg{padding-left:20px;margin:6px 0}.lg li{margin:7px 0}
+.gr{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bd)}.gr:last-child{border:0}.gr .ic{font-size:26px}
+.fin{border:2px solid var(--gold);background:linear-gradient(180deg,var(--card),var(--ys))}
+:root[data-theme="dark"] .yc h3{color:var(--tx)}
+@media print{header,.noprint{display:none}}
+/* [E] grafik tren (komponen.js: grafikTren): angka di titik lebih gelap & tebal, label tahun abu-abu */
+svg.gt text{fill:var(--mu)}svg.gt text.v{fill:var(--tx);font-weight:600}
+/* [E] gambar hasil pemodelan topik (halaman Metodologi) */
+.fig{margin:14px 0}.fig img{max-width:100%;height:auto;border:1px solid var(--bd);border-radius:8px;background:#fff}.fig figcaption{font-size:13px;color:var(--mu);margin-top:6px}
