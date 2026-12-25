@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metodologi · Tourism Insight Indonesia</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌴%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="hdr"></header>
+<main>
+    <h1>Metodologi</h1>
+    <p class="sub">Cara data dikumpulkan dan diolah. Dashboard hanya menyajikan hasil analisis data ulasan.</p>
+
+    <div class="card">
+        <h2>1. Pengumpulan data</h2>
+        <ul class="lg">
+            <li>Sumber: ulasan wisatawan asing pada situs <b>tripadvisor.com</b>, dikumpulkan dengan <b>web scraping</b>.</li>
+            <li>Cakupan: <b><span data-total>688.883</span></b> ulasan di 38 provinsi, periode ulasan 2022–2025.</li>
+            <li>Data per ulasan: provinsi, destinasi, tanggal, teks ulasan, negara asal pengulas, dan rating (1–5).</li>
+            <li>Jenis ulasan dari rating: keluhan 1–2, netral 3, pujian 4–5.</li>
+            <li>Pembersihan: 7 ulasan tanpa negara asal dicatat sebagai negara dengan data tersedikit (Equatorial Guinea), dan penulisan "autralia" (284 ulasan) digabung ke Australia, sehingga seluruh 688.883 ulasan terhitung pada setiap halaman.</li>
+            <li>Kawasan asal wisatawan (Asia Tenggara, Eropa, dan seterusnya) adalah pengelompokan negara oleh peneliti untuk memudahkan pembacaan.</li>
+        </ul>
+        <a class="btn" href="data-lengkap.html">Telusuri &amp; unduh data ulasan</a>
+    </div>
+
+    <div class="card sw">
+        <h2>2. Pemodelan topik (BERTopic)</h2>
+        <table>
+            <tr><th>Tahap</th><th>Metode</th><th>Fungsi</th></tr>
+            <tr><td>Embedding</td><td><b>Sentence-BERT</b></td><td>Mengubah tiap ulasan menjadi vektor makna.</td></tr>
+            <tr><td>Reduksi dimensi</td><td><b>UMAP</b></td><td>Memadatkan vektor menjadi 11 dimensi.</td></tr>
+            <tr><td>Clustering</td><td><b>HDBSCAN</b></td><td>Mengelompokkan ulasan menjadi topik; yang tidak masuk klaster menjadi <b>outlier (-1)</b>.</td></tr>
+            <tr><td>Representasi topik</td><td><b>c-TF-IDF</b></td><td>Mencari kata paling khas tiap topik.</td></tr>
+        </table>
+        <p class="note">Hyperparameter dicari dengan Optuna. Label tiap topik (segmen minat) ditafsirkan dari kata kunci teratas.</p>
+
+        <h3>Trial terbaik</h3>
+        <table>
+            <tr><th>Parameter</th><th>Nilai</th><th>Keterangan</th></tr>
+            <tr><td>Rank</td><td><b>1</b></td><td>Peringkat trial terbaik</td></tr>
+            <tr><td>Score</td><td>0.959767</td><td>Skor gabungan untuk meranking trial</td></tr>
+            <tr><td>Coherence</td><td>0.696283</td><td>Keterpaduan kata dalam satu topik</td></tr>
+            <tr><td>Diversity</td><td>0.526968</td><td>Keberagaman kata antartopik</td></tr>
+            <tr><td>Penalty</td><td>0.00</td><td>Pengurang skor; 0 = tidak ada pengurangan</td></tr>
+            <tr><td>n_topics</td><td>16</td><td>Jumlah topik (di luar outlier)</td></tr>
+            <tr><td>n_neighbors</td><td>20</td><td>UMAP: jumlah tetangga untuk struktur lokal</td></tr>
+            <tr><td>n_components</td><td>11</td><td>UMAP: dimensi hasil reduksi</td></tr>
+            <tr><td>min_dist</td><td>0.004848</td><td>UMAP: jarak minimum antartitik</td></tr>
+            <tr><td>min_cluster_size</td><td>4460</td><td>HDBSCAN: ulasan minimum agar klaster terbentuk</td></tr>
+            <tr><td>min_samples</td><td>34</td><td>HDBSCAN: ambang kepadatan</td></tr>
+        </table>
+    </div>
+
+    <div class="card sw">
+        <h2>3. Hasil pemodelan topik</h2>
+        <p>Terbentuk <b>16 topik</b> ditambah outlier (<span data-outlier>-</span> ulasan, belum masuk topik mana pun). Topik dikelompokkan ke empat kelompok untuk tampilan ringkas.</p>
+        <table>
+            <tr><th>Topik</th><th>Label (segmen minat)</th><th>Kelompok</th><th>Kata kunci teratas</th><th class="r">Ulasan</th></tr>
+            <tbody id="tabel-topik"></tbody>
+        </table>
+        <figure class="fig"><img src="img/bertopic-top-words.png" alt="Kata teratas (c-TF-IDF) untuk tiap topik 0 sampai 15" loading="lazy"><figcaption>Gambar 1. Kata teratas tiap topik berdasarkan skor c-TF-IDF.</figcaption></figure>
+        <figure class="fig"><img src="img/bertopic-document-distribution.png" alt="Sebaran dokumen BERTopic pada proyeksi dua dimensi" loading="lazy"><figcaption>Gambar 2. Sebaran ulasan pada proyeksi 2 dimensi, diwarnai menurut topik (untuk visualisasi).</figcaption></figure>
+    </div>
+
+    <div class="card">
+        <h2>4. Analisis lanjutan</h2>
+        <ol class="lg">
+            <li>Topik dimaknai sebagai <b>segmen minat</b> (16 topik), lalu digabung ke <b>4 kelompok</b> (Santai &amp; Kesehatan, Petualangan &amp; Alam, Budaya &amp; Spiritual, Kuliner &amp; Gaya Hidup).</li>
+            <li>Jenis ulasan dari rating: keluhan 1–2, netral 3, pujian 4–5.</li>
+            <li>Objek wisata = destinasi yang diulas pada data. Kawasan asal wisatawan adalah pengelompokan negara oleh peneliti (daftar di <code>js/config.js</code>).</li>
+        </ol>
+    </div>
+
+    <div class="card">
+        <h2>Keterbatasan</h2>
+        <ul class="lg">
+            <li>Topik menunjukkan minat yang disebut dalam ulasan, bukan penyebab keluhan.</li>
+            <li>Outlier masih besar karena <i>min_cluster_size</i> besar menghasilkan sedikit topik besar. Beberapa topik (4, 8, 10) berkata kunci campuran sehingga pelabelannya interpretatif.</li>
+            <li>Data berasal dari satu platform (TripAdvisor), sehingga ada bias platform; negara dengan sedikit ulasan kurang andal.</li>
+            <li>Dashboard hanya mengurutkan fokus berdasarkan data ulasan; tidak memberi rekomendasi kebijakan karena tidak mengacu pada regulasi atau kajian kelembagaan tertentu. Tampilan per objek wisata hanya memuat objek dengan ≥ 20 ulasan; objek lain ada di Data Lengkap.</li>
+        </ul>
+    </div>
+</main>
+<script src="js/data-ringkasan.js"></script>
+<script src="js/config.js"></script>
+<script src="js/umum.js"></script>
+<script src="js/metodologi.js"></script>
+</body>
+</html>

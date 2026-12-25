@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asal Wisatawan · Tourism Insight Indonesia</title>
+<meta name="description" content="Dashboard fokus minat wisatawan asing di Indonesia (2022-2025) dari 688.883 ulasan TripAdvisor, berbasis BERTopic.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌴%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Header + menu dibuat oleh js/umum.js (buatHeader) dari APP.menu di js/config.js -->
+<header id="hdr"></header>
+
+<main>
+  <h1>Asal wisatawan</h1>
+  <p class="sub">Negara atau kawasan asal wisatawan terbesar beserta fokus topik utamanya. Pilih satu topik untuk melihat asal terbanyak topik itu.</p>
+
+  <!-- Dropdown filter: dibuat oleh mulaiHalaman() (js/umum.js) sesuai pengaturan di js/asal-wisatawan.js -->
+  <section class="card filter" id="filter" aria-label="Filter"></section>
+
+  <noscript><div class="card">Halaman ini memerlukan JavaScript untuk menampilkan hasil.</div></noscript>
+  <!-- Hasil digambar ke sini -->
+  <div id="hasil" aria-live="polite"></div>
+</main>
+
+<!-- Urutan penting: data, konfigurasi, fungsi bersama, (grafik), lalu skrip halaman -->
+<script src="js/data-ringkasan.js"></script>
+<script src="js/config.js"></script>
+<script src="js/umum.js"></script>
+<script src="js/asal-wisatawan.js"></script>
+</body>
+</html>
